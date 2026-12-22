@@ -1,2 +1,30 @@
-# dk-mobile-dashboard
-DK 的 Mobile Dashboard — Zen-styled personal mobile PWA dashboard with clock, editable daily quote, Pomodoro timer, today/work/home tasks, upcoming meals list, companion photo frame, and textured backgrounds.
+# DK 的 Mobile Dashboard
+
+禪意極簡風格（Zen Minimalist）的個人手機 PWA 應用程式，完全無外部 CDN 依賴、支援離線啟動、明暗主題切換與三種手感背景紋理。
+
+## 線上使用（手機安裝）
+
+👉 **Live App**: https://dkliew.github.io/dk-mobile-dashboard/
+
+### 如何安裝到手機桌面當 App
+
+- **Android（Chrome / Edge / 小米瀏覽器）**：
+  1. 用瀏覽器打開上方網址
+  2. 點頁面頂部出現的「**安裝 App**」按鈕，或點瀏覽器右上角選單 →「**安裝應用程式 / 加到主畫面**」
+  3. 桌面就會出現專屬 Zen 圓相 `DK` 圖示，點開即為全螢幕獨立 App
+
+- **iPhone（Safari）**：
+  1. 用 Safari 打開上方網址
+  2. 點底部「**分享**」按鈕 →「**加入主畫面**」
+  3. 即可像原生 App 一樣全螢幕啟動
+
+## 功能特色
+
+- **即時日期時間與円相（Enso）進度環**：自動顯示問候語、12/24 小時切換、即時顯示今日代辦完成比例
+- **禪意背景紋理與日夜主題**：內建 **和紙 / 亞麻 / 砂紋（枯山水）** 三種紋理，搭配日間暖和紙與夜間墨石主題
+- **專屬相框**：從手機相簿選取老婆的照片自動壓縮保存，支援自訂相片小語、構圖微調（靠上 / 置中 / 靠下）與「柔光背景」模式
+- **每日名言（可編輯）**：輕觸即可自由編輯今日一語與出處，或隨機換一句靜心名言
+- **番茄時鐘**：專注 / 短休 / 長休模式、自由調整時長、綁定今日代辦任務、柔和缽聲提示音與今日完成顆數記錄
+- **今日、工作與家裡代辦表**：一鍵將工作或家裡項目排入「今日代辦」，支援點擊行內編輯
+- **接下來要吃的食物表**：自動標示「下一餐」、支援上下調整順序與標記已享用
+- **靜心呼吸模式與本機備份**：4-4-6 呼吸引導，支援 JSON 檔案匯出與還原

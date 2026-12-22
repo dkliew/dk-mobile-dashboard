@@ -1,0 +1,26 @@
+{
+  "name": "DK 的 Mobile Dashboard",
+  "short_name": "DK Dashboard",
+  "description": "禪意極簡風格個人手機面板：即時日期時間、專屬相框、每日名言、番茄時鐘、今日／工作／家裡代辦與接下來要吃的食物表。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

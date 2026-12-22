@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DK 的 Mobile Dashboard</title>
+  <meta name="description" content="DK 的 Mobile Dashboard — 禪意極簡風格個人手機 App：即時日期時間、專屬相框、每日名言、番茄時鐘、今日／工作／家裡代辦表與接下來要吃的食物表。" />
+  <meta name="theme-color" content="#f4f1ea" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DK Dashboard" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-texture="washi">
+  <div id="photo-ambient-bg" class="photo-ambient-bg" aria-hidden="true"></div>
+  <div class="zen-texture-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header: Brand, Controls, Clock & Enso Progress Ring -->
+    <header class="app-header">
+      <div class="top-bar">
+        <div class="brand-wrap">
+          <h1 class="brand-title font-zen-serif truncate">DK 的 Mobile Dashboard</h1>
+          <div class="brand-greeting">
+            <span class="greeting-dot" aria-hidden="true"></span>
+            <span id="greeting-text" class="truncate">靜心日常</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button
+            id="cycle-texture-btn"
+            type="button"
+            title="切換背景紋理（和紙 / 亞麻 / 砂紋）"
+            aria-label="切換背景紋理"
+            class="pill-btn zen-inset"
+          >
+            和紙
+          </button>
+          <button
+            id="toggle-theme-btn"
+            type="button"
+            title="切換日／夜主題"
+            aria-label="切換日間或夜間主題"
+            class="pill-btn zen-inset"
+          >
+            日
+          </button>
+          <button
+            id="open-breath-btn"
+            type="button"
+            title="靜心呼吸"
+            aria-label="開啟靜心呼吸引導"
+            class="pill-btn zen-inset"
+          >
+            <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke-dasharray="48 9"></circle>
+            </svg>
+            <span>呼吸</span>
+          </button>
+          <button
+            id="toggle-clock-format"
+            type="button"
+            title="切換 12 / 24 小時制"
+            aria-label="切換 12 或 24 小時制"
+            class="pill-btn zen-inset tabular-nums"
+          >
+            24H
+          </button>
+          <button
+            id="open-settings-btn"
+            type="button"
+            title="安裝、備份與設定"
+            aria-label="開啟面板設定"
+            class="pill-btn pill-btn--icon zen-inset"
+          >
+            <svg class="svg-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Native PWA Install Prompt Banner (shown automatically on Android Chrome/Edge when installable) -->
+      <div id="pwa-install-banner" class="hidden install-banner zen-surface">
+        <span class="install-banner-text">將 DK Dashboard 安裝到手機桌面，離線也能全螢幕使用</span>
+        <button id="pwa-install-btn" type="button" class="pill-btn pill-btn--primary">安裝 App</button>
+      </div>
+
+      <!-- Time + Date + Enso Ring -->
+      <div class="zen-surface clock-card">
+        <div class="clock-left">
+          <p id="date-display" class="date-text">2026年12月22日 · 星期二</p>
+          <div class="time-row">
+            <span id="time-display" class="time-main font-zen-serif tabular-nums">00:00</span>
+            <span id="seconds-display" class="time-sec tabular-nums">:00</span>
+            <span id="ampm-display" class="time-ampm hidden">AM</span>
+          </div>
+          <p id="zen-day-note" class="day-note">心定則事成</p>
+        </div>
+
+        <div class="enso-wrap">
+          <div class="enso-ring" title="今日任務完成度">
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <circle
+                cx="36"
+                cy="36"
+                r="29"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-dasharray="168 15"
+                style="color: color-mix(in srgb, var(--foreground) 12%, transparent);"
+              ></circle>
+              <circle
+                id="enso-progress-arc"
+                cx="36"
+                cy="36"
+                r="29"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-dasharray="182.2"
+                stroke-dashoffset="182.2"
+                style="color: color-mix(in srgb, var(--foreground) 78%, transparent);"
+              ></circle>
+            </svg>
+            <div class="enso-center">
+              <span id="today-progress-label" class="tabular-nums">0/0</span>
+            </div>
+          </div>
+          <span class="enso-label">今日円相</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Zen Modules -->
+    <main class="app-main">
+      <!-- 0. Companion Photo Frame (Wife's Photo) -->
+      <section id="section-photo" aria-label="專屬相框" class="zen-surface zen-surface--compact">
+        <input id="wife-photo-input" type="file" accept="image/*" class="hidden" />
+
+        <div id="photo-empty-view" class="zen-photo-mat photo-empty">
+          <div class="photo-heart-badge zen-inset">
+            <svg class="svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="photo-empty-title font-zen-serif">放上老婆的照片</p>
+            <p class="photo-empty-sub">點擊下方即可從手機相簿選取，會自動保存在 App 裡</p>
+          </div>
+          <button id="photo-upload-btn" type="button" class="pill-btn pill-btn--primary">選擇照片</button>
+        </div>
+
+        <div id="photo-filled-view" class="hidden photo-filled">
+          <div class="zen-photo-mat photo-mat-inner">
+            <div class="photo-aspect">
+              <img id="wife-photo-img" src="" alt="老婆的照片" />
+            </div>
+          </div>
+
+          <div class="photo-footer">
+            <div class="photo-caption-wrap">
+              <button id="photo-caption-display" type="button" title="點擊編輯相片小語" class="photo-caption-btn font-zen-serif truncate"></button>
+              <input
+                id="photo-caption-input"
+                type="text"
+                maxlength="48"
+                placeholder="寫一句相片小語..."
+                class="hidden zen-field zen-inset font-zen-serif"
+              />
+            </div>
+
+            <div class="photo-controls">
+              <button id="photo-pos-btn" type="button" title="調整構圖位置" class="pill-btn zen-inset">置中</button>
+              <button id="photo-backdrop-btn" type="button" title="設為背景柔光" class="pill-btn zen-inset">柔光背景</button>
+              <button id="photo-replace-btn" type="button" class="pill-btn zen-inset">換照</button>
+              <button id="photo-remove-btn" type="button" title="移除照片" aria-label="移除照片" class="icon-btn icon-btn--danger">
+                <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Editable Daily Zen Quote -->
+      <section id="section-quote" aria-label="每日名言" class="zen-surface">
+        <div class="sec-head">
+          <span class="sec-kicker">今日一語</span>
+          <div id="quote-view-actions" class="quote-actions">
+            <button id="quote-shuffle-btn" type="button" class="text-link">換一句</button>
+            <button id="quote-edit-btn" type="button" class="text-link text-link--accent">編輯</button>
+          </div>
+        </div>
+
+        <div id="quote-display-view" class="quote-box" role="button" tabindex="0" aria-label="點擊編輯每日名言">
+          <blockquote id="quote-text" class="quote-text font-zen-serif"></blockquote>
+          <div class="quote-footer">
+            <p id="quote-author"></p>
+            <span>輕觸修改</span>
+          </div>
+        </div>
+
+        <form id="quote-edit-form" class="hidden quote-form">
+          <div>
+            <label for="quote-input" class="sr-only">名言內容</label>
+            <textarea id="quote-input" rows="3" maxlength="240" placeholder="寫下今天想留給自己的一句靜心語..." class="zen-field zen-inset font-zen-serif"></textarea>
+          </div>
+          <div>
+            <label for="quote-author-input" class="sr-only">作者或出處</label>
+            <input id="quote-author-input" type="text" maxlength="60" placeholder="出處或署名（選填）" class="zen-field zen-inset" />
+          </div>
+          <div class="form-actions">
+            <button id="quote-cancel-btn" type="button" class="pill-btn">取消</button>
+            <button id="quote-save-btn" type="submit" class="pill-btn pill-btn--primary">寫下保存</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. Zen Pomodoro Timer -->
+      <section id="section-pomodoro" aria-label="番茄時鐘" class="zen-surface">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <h2 class="sec-title font-zen-serif">番茄時鐘</h2>
+            <span id="pomo-today-count" class="sec-meta tabular-nums">今日 0 顆</span>
+          </div>
+          <button id="pomo-sound-btn" type="button" aria-label="切換番茄鐘提示音" class="text-link">鐘聲 開</button>
+        </div>
+
+        <div class="tab-bar tab-bar--center" role="tablist" aria-label="番茄時鐘模式">
+          <button id="pomo-mode-focus" type="button" role="tab" data-pomo-mode="focus" aria-selected="true" class="tab-btn pomo-mode-tab is-active">
+            專注 <span id="pomo-label-focus" class="tabular-nums">25m</span>
+          </button>
+          <button id="pomo-mode-short" type="button" role="tab" data-pomo-mode="short" aria-selected="false" class="tab-btn pomo-mode-tab">
+            短休 <span id="pomo-label-short" class="tabular-nums">5m</span>
+          </button>
+          <button id="pomo-mode-long" type="button" role="tab" data-pomo-mode="long" aria-selected="false" class="tab-btn pomo-mode-tab">
+            長休 <span id="pomo-label-long" class="tabular-nums">15m</span>
+          </button>
+        </div>
+
+        <div class="pomo-body">
+          <div class="pomo-ring">
+            <svg viewBox="0 0 184 184" aria-hidden="true">
+              <circle
+                cx="92"
+                cy="92"
+                r="78"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-dasharray="468 22"
+                style="color: color-mix(in srgb, var(--foreground) 10%, transparent);"
+              ></circle>
+              <circle
+                id="pomo-progress-arc"
+                cx="92"
+                cy="92"
+                r="78"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3.4"
+                stroke-linecap="round"
+                stroke-dasharray="490.09"
+                stroke-dashoffset="0"
+                style="color: color-mix(in srgb, var(--foreground) 78%, transparent);"
+              ></circle>
+            </svg>
+            <div class="pomo-center">
+              <span id="pomo-phase-caption" class="pomo-caption">準備專注</span>
+              <span id="pomo-time-display" class="pomo-time font-zen-serif tabular-nums">25:00</span>
+              <div id="pomo-cycle-pips" class="pomo-pips" aria-label="本輪番茄進度">
+                <span class="pomo-pip"></span>
+                <span class="pomo-pip"></span>
+                <span class="pomo-pip"></span>
+                <span class="pomo-pip"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="pomo-duration-controls" class="pomo-deltas">
+            <button id="pomo-minus-5" type="button" data-pomo-delta="-5" class="pill-btn zen-inset tabular-nums">-5分</button>
+            <button id="pomo-minus-1" type="button" data-pomo-delta="-1" class="pill-btn zen-inset tabular-nums">-1分</button>
+            <button id="pomo-plus-1" type="button" data-pomo-delta="1" class="pill-btn zen-inset tabular-nums">+1分</button>
+            <button id="pomo-plus-5" type="button" data-pomo-delta="5" class="pill-btn zen-inset tabular-nums">+5分</button>
+          </div>
+
+          <div class="pomo-task-wrap">
+            <label for="pomo-task-select" class="sr-only">選擇專注任務</label>
+            <select id="pomo-task-select" class="zen-field zen-inset truncate">
+              <option value="">專注項目：自由靜心專注</option>
+            </select>
+          </div>
+
+          <div class="pomo-actions">
+            <button id="pomo-reset-btn" type="button" class="pill-btn zen-inset">重設</button>
+            <button id="pomo-toggle-btn" type="button" class="pill-btn pill-btn--primary pomo-start-btn">開始專注</button>
+            <button id="pomo-skip-btn" type="button" class="pill-btn zen-inset">跳過</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Today's Focused To-Do Tasks -->
+      <section id="section-today" aria-label="今日代辦任務" class="zen-surface">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <h2 class="sec-title font-zen-serif">今日代辦</h2>
+            <span id="today-remaining-badge" class="sec-meta tabular-nums">餘 0 項</span>
+          </div>
+          <button id="toggle-today-done-btn" type="button" class="text-link">收起已完成</button>
+        </div>
+
+        <form id="today-add-form" class="zen-input-row">
+          <select id="today-add-category" aria-label="選擇任務分類" class="zen-select-bare">
+            <option value="today">今日</option>
+            <option value="work">工作</option>
+            <option value="home">家裡</option>
+          </select>
+          <span class="input-sep" aria-hidden="true">|</span>
+          <input id="today-add-input" type="text" placeholder="寫下今天專注完成的事…" class="zen-text-bare" />
+          <button id="today-add-submit" type="submit" aria-label="新增今日任務" class="add-pill">加入</button>
+        </form>
+
+        <ul id="today-task-list" class="zen-list"></ul>
+        <div id="today-empty-state" class="hidden empty-state font-zen-serif">今日諸事皆安，無待辦之憂</div>
+      </section>
+
+      <!-- 4. Work & Home To-Do Lists -->
+      <section id="section-lists" aria-label="工作與家裡代辦表" class="zen-surface">
+        <div class="sec-head">
+          <h2 class="sec-title font-zen-serif">工作與家裡</h2>
+          <button id="clear-list-done-btn" type="button" class="text-link">整理已完成</button>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="切換工作與家裡代辦表">
+          <button id="tab-work" type="button" role="tab" aria-selected="true" class="tab-btn is-active">
+            <span>工作代辦</span>
+            <span id="work-count-badge" class="tabular-nums">(0)</span>
+          </button>
+          <button id="tab-home" type="button" role="tab" aria-selected="false" class="tab-btn">
+            <span>家裡代辦</span>
+            <span id="home-count-badge" class="tabular-nums">(0)</span>
+          </button>
+        </div>
+
+        <form id="list-add-form" class="zen-input-row">
+          <input id="list-add-input" type="text" placeholder="記下一件工作事項…" class="zen-text-bare" />
+          <button id="list-add-submit" type="submit" aria-label="新增代辦事項" class="add-pill">加入</button>
+        </form>
+
+        <ul id="category-task-list" class="zen-list"></ul>
+        <div id="category-empty-state" class="hidden empty-state font-zen-serif">此刻留白，尚無待辦事項</div>
+      </section>
+
+      <!-- 5. Mindful Upcoming Food List -->
+      <section id="section-food" aria-label="接下來要吃的食物表" class="zen-surface">
+        <div class="sec-head">
+          <div class="sec-head-left">
+            <h2 class="sec-title font-zen-serif">接下來要吃</h2>
+            <span id="food-remaining-badge" class="sec-meta tabular-nums">預定 0 餐</span>
+          </div>
+          <button id="clear-eaten-btn" type="button" class="text-link">整理已享用</button>
+        </div>
+
+        <div id="next-meal-banner" class="hidden next-meal-card zen-inset">
+          <div class="next-meal-left">
+            <div class="next-meal-meta">
+              <span class="zen-tag zen-tint-sand">下一餐</span>
+              <span id="next-meal-slot" class="sec-meta"></span>
+            </div>
+            <p id="next-meal-name" class="next-meal-name font-zen-serif truncate"></p>
+            <p id="next-meal-note" class="next-meal-note truncate"></p>
+          </div>
+          <button id="next-meal-eat-btn" type="button" class="pill-btn pill-btn--primary">已享用</button>
+        </div>
+
+        <form id="food-add-form" class="food-form">
+          <div class="zen-input-row">
+            <select id="food-slot-select" aria-label="選擇餐別" class="zen-select-bare">
+              <option value="早餐">早餐</option>
+              <option value="午餐" selected>午餐</option>
+              <option value="下午茶">下午茶</option>
+              <option value="晚餐">晚餐</option>
+              <option value="宵夜">宵夜</option>
+              <option value="點心">點心</option>
+            </select>
+            <span class="input-sep" aria-hidden="true">|</span>
+            <input id="food-name-input" type="text" placeholder="接下來想吃點什麼？" class="zen-text-bare" />
+            <button id="food-add-submit" type="submit" aria-label="加入食物清單" class="add-pill">記下</button>
+          </div>
+          <input id="food-note-input" type="text" placeholder="備註：店名、口味、熱量或食材（選填）" class="zen-field zen-inset" />
+        </form>
+
+        <ul id="food-list" class="zen-list"></ul>
+        <div id="food-empty-state" class="hidden empty-state font-zen-serif">細品三餐，尚未排定下一道美味</div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Pill Navigation -->
+    <nav aria-label="面板分頁導覽" class="bottom-nav-wrap">
+      <div class="zen-nav-bar">
+        <button id="nav-overview" type="button" data-view="overview" class="nav-item is-active">
+          <span class="nav-dot"></span><span>總覽</span>
+        </button>
+        <button id="nav-pomodoro" type="button" data-view="pomodoro" class="nav-item">
+          <span class="nav-dot"></span><span>番茄</span>
+        </button>
+        <button id="nav-tasks" type="button" data-view="tasks" class="nav-item">
+          <span class="nav-dot"></span><span>代辦</span>
+        </button>
+        <button id="nav-food" type="button" data-view="food" class="nav-item">
+          <span class="nav-dot"></span><span>食光</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Zen Breathing Pause Overlay -->
+  <div id="breath-modal" class="hidden breath-overlay">
+    <div class="breath-inner" role="dialog" aria-modal="true" aria-labelledby="breath-title">
+      <p id="breath-title" class="sec-kicker">靜心呼吸 · 暫停片刻</p>
+      <div class="breath-orb-wrap">
+        <div id="breath-orb">
+          <span id="breath-phase" class="breath-phase font-zen-serif">準備</span>
+        </div>
+      </div>
+      <p class="sec-meta" style="margin-bottom: 1.8rem;">緩慢吸氣四秒，停頓四秒，再輕輕呼氣六秒</p>
+      <button id="close-breath-btn" type="button" class="pill-btn zen-inset" style="padding: 0.55rem 1.4rem; letter-spacing: 0.14em;">回到面板</button>
+    </div>
+  </div>
+
+  <!-- Settings & Install Guide Modal -->
+  <div id="settings-modal" class="hidden modal-backdrop">
+    <div class="zen-surface modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="sec-head" style="margin-bottom: 0;">
+        <h3 id="settings-title" class="sec-title font-zen-serif">資料、安裝與設定</h3>
+        <button id="close-settings-btn" type="button" aria-label="關閉設定" class="icon-btn">
+          <svg class="svg-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tip zen-inset">
+        <strong style="color: var(--foreground);">如何放進手機桌面當 App：</strong><br />
+        • Android Chrome：點右上選單「安裝應用程式 / 加到主畫面」<br />
+        • iPhone Safari：點底部分享鈕 →「加入主畫面」
+      </div>
+
+      <div class="modal-actions">
+        <button id="settings-install-btn" type="button" class="hidden modal-row-btn pill-btn--primary">
+          <span>直接安裝到手機桌面</span>
+          <span>安裝</span>
+        </button>
+
+        <button id="export-data-btn" type="button" class="modal-row-btn zen-inset">
+          <span>匯出備份檔案 (.json)</span>
+          <span class="sec-meta">下載</span>
+        </button>
+
+        <label class="modal-row-btn zen-inset">
+          <span>從備份還原資料 (.json)</span>
+          <span class="sec-meta">選擇</span>
+          <input id="import-data-input" type="file" accept="application/json" class="hidden" />
+        </label>
+
+        <button id="reset-demo-btn" type="button" class="modal-row-btn zen-tint-clay">
+          <span>重設為禪意範例內容</span>
+          <span>重設</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiet Toast -->
+  <div id="toast" class="hidden zen-toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
